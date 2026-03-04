@@ -1,11 +1,11 @@
 from django.urls import path
-from . import views
+
+from shared.views import home_page_view, about_page_view, contact_page_view
 
 app_name = 'shared'
 
 urlpatterns = [
-    path('404/', views.page_404, name='404'),
-    path('about-us/', views.about_us, name="about"),
-    path('contact/', views.contact, name='contact'),
-    path('', views.home, name='home'),
+    path('', home_page_view, name='home'),
+    path('about/', about_page_view, name='about'),
+    path('contact/', contact_page_view, name='contact')
 ]
